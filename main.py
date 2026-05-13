@@ -17,6 +17,9 @@ class Grafo:
         except KeyError as e:
             raise ValueError(f"Vértice inexistente na aresta: {e.args[0]!r}") from None
 
+        if u == v:
+            raise ValueError("Laços não são permitidos.")
+
         if u <= v:
             self.arestas.append((u, v))
         else:
@@ -147,6 +150,10 @@ def ler_grafo_da_entrada() -> Grafo:
         grafo.adicionar_aresta(raw[0], raw[1])
 
     grafo.remover_arestas_duplicadas()
+    print()
+    print("Arestas do grafo:")
+    for u, v in grafo.arestas:
+        print(f"{grafo.vertices[u]} -- {grafo.vertices[v]}")
     return grafo
 
 
@@ -157,6 +164,9 @@ def principal() -> None:
     m = len(grafo.arestas)
 
     usar_exato = n <= 30 and m <= 200
+    if not usar_exato:
+        print()
+        print("Grafo grande detectado. Utilizando aproximação.")
     cobertura = (
         cobertura_de_vertices_exata_branch_and_bound(grafo)
         if usar_exato
